@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Microsoft Tech Intelligence",
+  "description": "An AI-powered intelligence portal for Microsoft product launches, executive updates, and market reports with active search-grounded reasoning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

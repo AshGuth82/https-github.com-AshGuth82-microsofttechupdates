@@ -1,0 +1,19 @@
+{
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "run": {
+          "serviceId": "ais-pre-dx3otlsgvp2xupew2as7tj-279979490489",
+          "region": "asia-southeast1"
+        }
+      }
+    ]
+  }
+}

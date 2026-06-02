@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: #001233; /* Midnight navy background for Frosted Glass theme */
+  color: #ffffff; /* Contrast text */
+}
+
+/* Custom Recharts Brush System */
+.recharts-brush rect {
+  fill: rgba(15, 23, 42, 0.7) !important;
+  stroke: rgba(255, 255, 255, 0.15) !important;
+  stroke-width: 1px;
+}
+
+.recharts-brush-slide {
+  fill: rgba(0, 164, 239, 0.12) !important;
+  stroke: none !important;
+}
+
+.recharts-brush-traveller rect {
+  fill: #0078d4 !important;
+  stroke: #60cdff !important;
+  stroke-width: 1.5px;
+  rx: 3px;
+  ry: 3px;
+}
+
+.recharts-brush text {
+  fill: rgba(255, 255, 255, 0.7) !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 9px !important;
+}
+
+
