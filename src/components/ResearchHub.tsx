@@ -4,7 +4,6 @@ import {
   Send, 
   Bot, 
   User, 
-  Clock, 
   ExternalLink, 
   Sparkles, 
   HelpCircle 
@@ -46,23 +45,23 @@ export default function ResearchHub({ chatHistory, onSendMessage, isLoading }: R
   }, [chatHistory, isLoading]);
 
   return (
-    <div id="research-hub-container" className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[600px] font-sans">
+    <div id="research-hub-container" className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[600px] font-sans text-neutral-800">
       
       {/* Suggestions and Explanatory Sidebar */}
-      <div id="suggested-sidebar" className="lg:col-span-4 bg-white/5 p-5 md:p-6 rounded-2xl border border-white/10 flex flex-col justify-between overflow-y-auto backdrop-blur-md">
+      <div id="suggested-sidebar" className="lg:col-span-4 bg-white p-5 md:p-6 rounded-xl border border-neutral-200 flex flex-col justify-between overflow-y-auto shadow-sm">
         <div className="space-y-4">
-          <div className="flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-purple-300" />
-            <h3 className="font-bold text-xs text-white uppercase tracking-wider font-sans">
+          <div className="flex items-center gap-2 select-none">
+            <HelpCircle className="w-5 h-5 text-purple-600" />
+            <h3 className="font-bold text-xs text-neutral-900 uppercase tracking-wider font-sans">
               Dynamic Q&A Core
             </h3>
           </div>
-          <p className="text-xs text-white/60 leading-relaxed">
+          <p className="text-xs text-neutral-500 leading-relaxed">
             Inquire about any specific topic regarding Microsoft Limited or Corporation. The system uses a Google Search grounded engine to scan live news and retrieve verified facts.
           </p>
 
           <div className="space-y-2.5 pt-3">
-            <span className="block text-[10px] font-mono uppercase tracking-widest text-white/40">
+            <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-400 font-bold">
               Suggested Investigations
             </span>
             {suggestedQueries.map((pill, idx) => (
@@ -70,43 +69,43 @@ export default function ResearchHub({ chatHistory, onSendMessage, isLoading }: R
                 id={`pill-btn-${idx}`}
                 key={idx}
                 onClick={() => handlePillClick(pill.query)}
-                className="w-full text-left p-3 rounded-xl bg-black/20 hover:bg-white/5 border border-white/5 hover:border-white/10 text-xs text-white/80 hover:text-white transition-all cursor-pointer font-sans leading-relaxed"
+                className="w-full text-left p-3 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs text-neutral-700 hover:text-neutral-900 transition-all cursor-pointer font-sans leading-relaxed shadow-3xs"
               >
-                <div className="font-semibold text-[10px] text-blue-300 mb-1">{pill.title}</div>
+                <div className="font-bold text-[10px] text-[#0078d4] mb-1">{pill.title}</div>
                 {pill.query}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="pt-4 mt-4 border-t border-white/5">
-          <div className="flex items-center gap-1.5 text-[10px] text-white/40 font-mono">
-            <Sparkles className="w-3 h-3 text-purple-400 animate-pulse" />
+        <div className="pt-4 mt-4 border-t border-neutral-100 select-none">
+          <div className="flex items-center gap-1.5 text-[10px] text-neutral-400 font-mono font-semibold">
+            <Sparkles className="w-3 h-3 text-purple-600 animate-pulse" />
             <span>GEMINI SEARCH DEPLOYED LIVE</span>
           </div>
         </div>
       </div>
 
       {/* Primary Chat Conversation Area */}
-      <div id="chat-conversation-area" className="lg:col-span-8 bg-white/5 rounded-2xl border border-white/10 flex flex-col h-full overflow-hidden backdrop-blur-md">
+      <div id="chat-conversation-area" className="lg:col-span-8 bg-white rounded-xl border border-neutral-200 flex flex-col h-full overflow-hidden shadow-sm">
         
         {/* Chat Feed Header */}
-        <div className="bg-black/10 px-5 py-4 border-b border-white/5 flex items-center justify-between">
+        <div className="bg-neutral-50/50 px-5 py-3.5 border-b border-neutral-200 flex items-center justify-between select-none">
           <div className="flex items-center gap-2.5">
-            <div className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></div>
-            <span className="font-sans font-bold text-xs text-white uppercase tracking-widest">
+            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+            <span className="font-sans font-bold text-xs text-neutral-800 uppercase tracking-widest">
               Grounded AI Intelligence Terminal
             </span>
           </div>
         </div>
 
         {/* Message Feed Canvas */}
-        <div id="message-feed-canvas" className="flex-1 p-5 overflow-y-auto space-y-4 font-sans bg-black/10">
+        <div id="message-feed-canvas" className="flex-1 p-5 overflow-y-auto space-y-4 font-sans bg-stone-50/40">
           {chatHistory.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-8">
-              <Bot className="w-10 h-10 text-blue-300/70 mb-3" />
-              <h4 className="text-sm font-semibold text-white/80 mb-1">Microsoft Chat Intel Ready</h4>
-              <p className="text-xs text-white/40 max-w-sm">Ask about technical milestones, licensing restructuring, financial briefings, executive strategy, or upcoming general initiatives.</p>
+              <Bot className="w-10 h-10 text-[#0078d4]/70 mb-3" />
+              <h4 className="text-sm font-semibold text-neutral-850 mb-1">Microsoft Chat Intel Ready</h4>
+              <p className="text-xs text-neutral-400 max-w-sm font-sans">Ask about technical milestones, licensing restructuring, financial briefings, executive strategy, or upcoming general initiatives.</p>
             </div>
           ) : (
             chatHistory.map((msg) => {
@@ -117,17 +116,17 @@ export default function ResearchHub({ chatHistory, onSendMessage, isLoading }: R
                   key={msg.id} 
                   className={`flex gap-3 max-w-2xl ${isUser ? "ml-auto flex-row-reverse" : "mr-auto"}`}
                 >
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                    isUser ? "bg-blue-500/15 text-blue-300 border border-blue-500/20" : "bg-purple-500/15 text-purple-300 border border-purple-500/20"
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-3xs ${
+                    isUser ? "bg-blue-50 text-[#0078d4] border border-blue-200/80" : "bg-purple-50 text-purple-650 border border-purple-200"
                   }`}>
                     {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
                   </div>
 
                   <div className="space-y-2">
-                    <div className={`p-4 rounded-xl text-xs md:text-sm leading-relaxed ${
+                    <div className={`p-4 rounded-xl text-xs md:text-sm leading-relaxed shadow-3xs ${
                       isUser 
-                        ? "bg-blue-500/20 border border-blue-500/10 text-white rounded-tr-none" 
-                        : "bg-black/30 border border-white/5 text-white/80 rounded-tl-none whitespace-pre-wrap"
+                        ? "bg-blue-600 text-white rounded-tr-none font-medium" 
+                        : "bg-white border border-neutral-200 text-neutral-750 rounded-tl-none whitespace-pre-wrap"
                     }`}>
                       {msg.content}
                     </div>
@@ -135,14 +134,14 @@ export default function ResearchHub({ chatHistory, onSendMessage, isLoading }: R
                     {/* Sources Citations footer */}
                     {msg.sources && msg.sources.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5 pl-1">
-                        <span className="text-[9px] font-mono text-white/40 uppercase tracking-wider">Citations:</span>
+                        <span className="text-[9px] font-mono text-neutral-400 uppercase tracking-wider font-semibold">Citations:</span>
                         {msg.sources.map((src, sIdx) => (
                           <a
                             key={sIdx}
                             href={src.url}
                             target="_blank"
                             rel="noreferrer noopener"
-                            className="inline-flex items-center gap-1 text-[10px] text-blue-300 hover:text-blue-200 hover:underline bg-black/40 pl-1.5 pr-1 py-0.5 rounded border border-white/5"
+                            className="inline-flex items-center gap-1 text-[10px] text-[#0078d4] hover:text-[#005a9e] hover:underline bg-white pl-2 pr-1.5 py-0.5 rounded border border-neutral-200 shadow-3xs font-semibold"
                           >
                             {src.title}
                             <ExternalLink className="w-2 h-2" />
@@ -158,15 +157,15 @@ export default function ResearchHub({ chatHistory, onSendMessage, isLoading }: R
 
           {isLoading && (
             <div id="ai-typing-state" className="flex gap-3 max-w-2xl mr-auto">
-              <div className="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/20 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-650 border border-purple-200 flex items-center justify-center shrink-0 shadow-3xs">
                 <Bot className="w-4 h-4 animate-bounce" />
               </div>
-              <div className="bg-black/30 border border-white/5 p-4 rounded-xl rounded-tl-none flex items-center gap-1 text-white/60 text-xs">
+              <div className="bg-white border border-neutral-200 p-4 rounded-xl rounded-tl-none flex items-center gap-1 text-neutral-500 text-xs shadow-3xs">
                 <span>Engaging Google Search Grounding to verify recent details...</span>
                 <span className="flex gap-0.5 ml-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce delay-100"></span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce delay-200"></span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce delay-300"></span>
+                  <span className="w-1.2 h-1.2 rounded-full bg-neutral-430 animate-bounce delay-100"></span>
+                  <span className="w-1.2 h-1.2 rounded-full bg-neutral-430 animate-bounce delay-200"></span>
+                  <span className="w-1.2 h-1.2 rounded-full bg-neutral-430 animate-bounce delay-300"></span>
                 </span>
               </div>
             </div>
@@ -175,20 +174,21 @@ export default function ResearchHub({ chatHistory, onSendMessage, isLoading }: R
         </div>
 
         {/* Input Bar Form */}
-        <form onSubmit={handleSend} className="bg-black/20 p-4 border-t border-white/5 flex gap-2">
+        <form onSubmit={handleSend} className="bg-neutral-50/50 p-4 border-t border-neutral-200 flex gap-2">
           <input
             id="chat-input"
             type="text"
             value={userInput}
             onChange={(e) => setUserInput(e.target.value)}
+            disabled={isLoading}
             placeholder="Type your strategic query here..."
-            className="flex-1 bg-black/20 text-white placeholder-white/40 px-4 py-3 rounded-xl text-xs md:text-sm border border-white/10 focus:outline-none focus:border-white/30 transition-all font-sans"
+            className="flex-1 bg-white text-neutral-950 placeholder-neutral-400 px-4 py-3 rounded-lg text-xs md:text-sm border border-neutral-200 focus:outline-none focus:border-neutral-350 transition-all font-sans shadow-xs"
           />
           <button
             id="chat-send-btn"
             type="submit"
             disabled={isLoading || !userInput.trim()}
-            className="bg-white hover:bg-white/90 disabled:bg-white/5 disabled:text-white/30 p-3 rounded-xl text-black transition-colors cursor-pointer font-bold"
+            className="bg-[#0078d4] hover:bg-[#005a9e] disabled:bg-neutral-100 disabled:text-neutral-400 p-3 rounded-lg text-white transition-colors cursor-pointer font-bold shrink-0 shadow-sm"
           >
             <Send className="w-4 h-4" />
           </button>

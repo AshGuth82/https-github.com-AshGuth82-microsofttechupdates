@@ -6,7 +6,6 @@ import {
   Activity, 
   FileText,
   CheckCircle2, 
-  ArrowRight, 
   Sparkles, 
   Loader2,
   Copy,
@@ -106,29 +105,29 @@ ${result.categoryTags.join(", ")}
 
   const getSeverityStyle = (score: number) => {
     switch (score) {
-      case 5: return { bg: "bg-rose-500/15 text-rose-300 border-rose-500/30", label: "Critical / Breaking Change" };
-      case 4: return { bg: "bg-orange-500/15 text-orange-300 border-orange-500/30", label: "Important" };
-      case 3: return { bg: "bg-amber-500/15 text-amber-200 border-amber-500/30", label: "Moderate" };
-      case 2: return { bg: "bg-blue-500/15 text-blue-300 border-blue-500/30", label: "Low Impact" };
-      default: return { bg: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30", label: "Minor Update / Preview" };
+      case 5: return { bg: "bg-rose-50 text-rose-800 border-rose-200", label: "Critical / Breaking Change" };
+      case 4: return { bg: "bg-orange-50 text-orange-800 border-orange-200", label: "Important" };
+      case 3: return { bg: "bg-amber-50 text-amber-800 border-amber-200", label: "Moderate" };
+      case 2: return { bg: "bg-blue-50 text-blue-800 border-blue-200", label: "Low Impact" };
+      default: return { bg: "bg-emerald-50 text-emerald-850 border-emerald-200", label: "Minor Update / Preview" };
     }
   };
 
   const severityStyle = result ? getSeverityStyle(result.severityScore) : null;
 
   return (
-    <div id="rss-analyzer-layout" className="grid grid-cols-1 lg:grid-cols-12 gap-6 font-sans">
+    <div id="rss-analyzer-layout" className="grid grid-cols-1 lg:grid-cols-12 gap-6 font-sans text-neutral-800">
       
       {/* Input section: RSS feedstock */}
-      <div id="rss-input-section" className="lg:col-span-5 bg-white/5 border border-white/10 p-5 md:p-6 rounded-2xl flex flex-col justify-between backdrop-blur-md">
+      <div id="rss-input-section" className="lg:col-span-5 bg-white border border-neutral-200 p-5 md:p-6 rounded-xl flex flex-col justify-between shadow-sm">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 mb-1.5">
-            <FileText className="w-5 h-5 text-sky-300" />
-            <h3 className="font-bold text-xs text-white uppercase tracking-wider">
+          <div className="flex items-center gap-2 mb-1.5 select-none">
+            <FileText className="w-5 h-5 text-[#0078d4]" />
+            <h3 className="font-bold text-xs text-neutral-900 uppercase tracking-wider">
               Architect Synthesis Console
             </h3>
           </div>
-          <p className="text-xs text-white/60 leading-relaxed">
+          <p className="text-xs text-neutral-500 leading-relaxed">
             Paste raw announcements, Microsoft message center notifications, or RSS snippets. The Solutions Architect pipeline compiles clean, structured business intelligence with full licensing context.
           </p>
 
@@ -139,14 +138,14 @@ ${result.categoryTags.join(", ")}
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Paste raw technical announcement or blog article text here..."
-              className="w-full bg-black/20 text-white placeholder-white/40 p-4 rounded-xl text-xs border border-white/10 focus:outline-none focus:border-white/30 transition-all font-sans leading-relaxed resize-none"
+              className="w-full bg-white text-neutral-950 placeholder-neutral-400 p-4 rounded-lg text-xs border border-neutral-200 focus:outline-none focus:border-neutral-350 transition-all font-sans leading-relaxed resize-none shadow-inner"
             />
 
             <button
               id="analyze-run-btn"
               onClick={() => handleAnalyze(inputText)}
               disabled={loading || !inputText.trim()}
-              className="w-full flex items-center justify-center gap-2 bg-white text-black hover:bg-white/90 disabled:bg-white/5 disabled:text-white/30 disabled:border-white/5 font-bold text-xs px-4 py-3 rounded-xl transition-all duration-200 cursor-pointer shadow-lg"
+              className="w-full flex items-center justify-center gap-2 bg-[#0078d4] text-white hover:bg-[#005a9e] disabled:bg-neutral-100 disabled:text-neutral-450 disabled:border-transparent font-bold text-xs px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer shadow-sm"
             >
               {loading ? (
                 <>
@@ -155,16 +154,17 @@ ${result.categoryTags.join(", ")}
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-4 h-4 text-blue-500" />
+                  <Sparkles className="w-4 h-4 text-white" />
                   Synthesize Announcement
                 </>
               )}
             </button>
+
           </div>
 
           {/* Example feedstock presets */}
           <div className="space-y-2 pt-4">
-            <span className="block text-[10px] font-mono uppercase tracking-widest text-white/40 mb-1">
+            <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-400 mb-1 font-bold">
               Test Feedstock Presets
             </span>
             <div className="space-y-2">
@@ -173,13 +173,13 @@ ${result.categoryTags.join(", ")}
                   id={`preset-btn-${i}`}
                   key={i}
                   onClick={() => loadExample(ex.text)}
-                  className="w-full text-left p-3 rounded-xl bg-black/20 hover:bg-white/5 border border-white/5 hover:border-white/10 text-xs text-white/80 hover:text-white transition-all cursor-pointer font-sans"
+                  className="w-full text-left p-3 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs text-neutral-750 hover:text-neutral-900 transition-all cursor-pointer font-sans shadow-3xs"
                 >
-                  <div className="font-bold text-[10px] text-blue-300 mb-0.5 inline-flex items-center gap-1">
+                  <div className="font-bold text-[10px] text-[#0078d4] mb-0.5 inline-flex items-center gap-1">
                     <span>Example {i + 1}:</span>
-                    <span className="font-medium text-white/60 truncate max-w-[200px]">{ex.title}</span>
+                    <span className="font-semibold text-neutral-800 truncate max-w-[200px]">{ex.title}</span>
                   </div>
-                  <p className="text-[10px] text-white/40 line-clamp-1 leading-relaxed">{ex.text}</p>
+                  <p className="text-[10px] text-neutral-450 line-clamp-1 leading-relaxed">{ex.text}</p>
                 </button>
               ))}
             </div>
@@ -192,10 +192,10 @@ ${result.categoryTags.join(", ")}
         
         {/* State placeholder empty panel */}
         {!result && !loading && (
-          <div id="output-empty-state" className="flex flex-col items-center justify-center h-[450px] bg-white/5 border border-white/10 rounded-2xl text-center backdrop-blur-md">
-            <Sparkles className="w-10 h-10 text-white/10 mb-4 animate-pulse" />
-            <h4 className="text-sm font-semibold text-white/70 mb-1">Synthesis Result Awaiting Input</h4>
-            <p className="text-xs text-white/40 max-w-sm px-4">
+          <div id="output-empty-state" className="flex flex-col items-center justify-center h-[450px] bg-white border border-neutral-200 rounded-xl text-center shadow-sm">
+            <Sparkles className="w-10 h-10 text-neutral-300 mb-4 animate-pulse" />
+            <h4 className="text-sm font-semibold text-neutral-700 mb-1">Synthesis Result Awaiting Input</h4>
+            <p className="text-xs text-neutral-430 max-w-sm px-4 leading-relaxed font-sans">
               Enter any technical announcement or load one of the preset feedstock examples to generate a multi-dimensional architectural assessment.
             </p>
           </div>
@@ -203,45 +203,45 @@ ${result.categoryTags.join(", ")}
 
         {/* Loading placeholder skeleton */}
         {loading && (
-          <div id="output-loading-state" className="bg-white/5 border border-white/10 p-6 rounded-2xl h-[450px] flex flex-col justify-between backdrop-blur-md animate-pulse">
+          <div id="output-loading-state" className="bg-white border border-neutral-200 p-6 rounded-xl h-[450px] flex flex-col justify-between shadow-sm animate-pulse">
             <div className="space-y-4">
-              <div className="flex justify-between items-center pb-3 border-b border-white/5">
-                <div className="h-4 bg-white/15 rounded w-1/3"></div>
-                <div className="h-6 bg-white/15 rounded w-20"></div>
+              <div className="flex justify-between items-center pb-3 border-b border-neutral-10 shadow-3xs">
+                <div className="h-4 bg-neutral-100 rounded w-1/3"></div>
+                <div className="h-6 bg-neutral-100 rounded w-20"></div>
               </div>
               <div className="space-y-3 pt-2">
-                <div className="h-3 bg-white/15 rounded w-eleven/twelve"></div>
-                <div className="h-3 bg-white/15 rounded w-10/12"></div>
-                <div className="h-3 bg-white/15 rounded w-full"></div>
+                <div className="h-3 bg-neutral-100 rounded w-11/12"></div>
+                <div className="h-3 bg-neutral-100 rounded w-10/12"></div>
+                <div className="h-3 bg-neutral-100 rounded w-full"></div>
               </div>
               <div className="space-y-2 pt-6">
-                <div className="h-4 bg-white/15 rounded w-1/4"></div>
-                <div className="h-3 bg-white/15 rounded w-8/12"></div>
+                <div className="h-4 bg-neutral-100 rounded w-1/4"></div>
+                <div className="h-3 bg-neutral-100 rounded w-8/12"></div>
               </div>
             </div>
-            <div className="h-10 bg-white/15 rounded w-full"></div>
+            <div className="h-10 bg-neutral-100 rounded w-full"></div>
           </div>
         )}
 
         {/* Dynamic Display results */}
         {result && !loading && (
-          <div id="output-intelligence-card" className="bg-white/5 border border-white/10 p-5 md:p-6 rounded-2xl backdrop-blur-md space-y-6 relative overflow-hidden flex flex-col justify-between">
+          <div id="output-intelligence-card" className="bg-white border border-neutral-200 p-5 md:p-6 rounded-xl shadow-sm space-y-6 relative overflow-hidden flex flex-col justify-between">
             
             {/* Banner alert if mock fallout has occurred */}
             {error && (
-              <div id="api-alert-banner" className="flex gap-2.5 items-start p-3.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-200 text-xs">
-                <AlertCircle className="w-4 h-4 text-amber-300 mt-0.5 shrink-0" />
-                <p>{error}</p>
+              <div id="api-alert-banner" className="flex gap-2.5 items-start p-3.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-800 text-xs shadow-3xs">
+                <AlertCircle className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
+                <p className="leading-relaxed font-sans">{error}</p>
               </div>
             )}
 
             <div id="synthesis-card-content" className="space-y-5">
               
               {/* Header Title & Copy Clipboard Action */}
-              <div className="flex items-center justify-between border-b border-white/5 pb-4">
+              <div className="flex items-center justify-between border-b border-neutral-100 pb-4">
                 <div className="flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-sky-400" />
-                  <span className="font-bold text-xs uppercase tracking-widest text-white/50 font-mono">
+                  <Activity className="w-4 h-4 text-[#0078d4]" />
+                  <span className="font-bold text-xs uppercase tracking-widest text-neutral-400 font-mono">
                     Structured Tech Intelligence
                   </span>
                 </div>
@@ -250,11 +250,11 @@ ${result.categoryTags.join(", ")}
                   <button
                     id="copy-result-btn"
                     onClick={handleCopyResult}
-                    className="flex items-center gap-1 text-[11px] font-bold text-blue-300 hover:text-blue-200 bg-white/5 border border-white/5 hover:border-white/15 px-3 py-1.5 rounded-lg transition-all cursor-pointer"
+                    className="flex items-center gap-1 text-[11px] font-bold text-[#0078d4] hover:text-[#005a9e] bg-white border border-neutral-200 hover:border-neutral-300 px-3 py-1.5 rounded-lg transition-all cursor-pointer shadow-3xs"
                   >
                     {copied ? (
                       <>
-                        <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                        <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                         <span>Copied!</span>
                       </>
                     ) : (
@@ -269,20 +269,20 @@ ${result.categoryTags.join(", ")}
 
               {/* ACTIONABLE SUMMARY Section */}
               <div id="synthesis-summary" className="space-y-2.5">
-                <span className="block text-[10px] font-mono text-white/40 uppercase tracking-widest">
+                <span className="block text-[10px] font-mono text-neutral-410 uppercase tracking-widest font-bold">
                   1. Actionable Summary
                 </span>
                 <div className="space-y-3">
                   {result.actionableSummary.map((item, idx) => (
-                    <div key={idx} className="flex gap-3 items-start text-xs md:text-sm text-white/90">
-                      <div className="w-5 h-5 rounded-md bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <div key={idx} className="flex gap-3 items-start text-xs md:text-sm text-neutral-805">
+                      <div className="w-5 h-5 rounded bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0 mt-0.5 shadow-3xs">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                       </div>
                       <p className="leading-relaxed font-sans">
                         {/* Highlights roles in bold format */}
                         {item.split(/(Global Admins|Azure Engineers|Solution Architects|Security Engineers|Global Administrators|Security Admins|Global Tenant Admins|Azure Security Administrators|Azure Architects)/g).map((part, pIdx) => {
                           const isRole = /^(Global Admins|Azure Engineers|Solution Architects|Security Engineers|Global Administrators|Security Admins|Global Tenant Admins|Azure Security Administrators|Azure Architects)$/.test(part);
-                          return isRole ? <strong key={pIdx} className="text-sky-300 font-bold">{part}</strong> : part;
+                          return isRole ? <strong key={pIdx} className="text-[#0078d4] font-bold">{part}</strong> : part;
                         })}
                       </p>
                     </div>
@@ -291,18 +291,18 @@ ${result.categoryTags.join(", ")}
               </div>
 
               {/* LICENSING & ARCHITECTURE IMPACT Section */}
-              <div id="synthesis-licensing" className="space-y-2.5 pt-2 border-t border-white/5">
-                <span className="block text-[10px] font-mono text-white/40 uppercase tracking-widest">
+              <div id="synthesis-licensing" className="space-y-2.5 pt-2 border-t border-neutral-100">
+                <span className="block text-[10px] font-mono text-neutral-410 uppercase tracking-widest font-bold">
                   2. Licensing & Architecture Impact
                 </span>
-                <div className="p-4 bg-cyan-950/10 border border-cyan-800/20 rounded-xl flex gap-3.5 items-start">
-                  <Key className="w-5 h-5 text-cyan-300 shrink-0 mt-0.5" />
+                <div className="p-4 bg-teal-50 border border-teal-100 rounded-lg flex gap-3.5 items-start shadow-3xs">
+                  <Key className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <p className="text-xs md:text-sm text-cyan-100 font-sans leading-relaxed">
+                    <p className="text-xs md:text-sm text-teal-800 font-sans leading-relaxed">
                       {result.licensingImpact}
                     </p>
                     {result.licensingImpact.toLowerCase().includes("standard entitlement maintained") && (
-                      <span className="inline-block text-[9px] bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 px-2 py-0.5 rounded font-bold uppercase tracking-wider font-sans">
+                      <span className="inline-block text-[9px] bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-0.5 rounded font-bold uppercase tracking-wider font-sans mt-1">
                         Zero Licensing Friction
                       </span>
                     )}
@@ -311,17 +311,17 @@ ${result.categoryTags.join(", ")}
               </div>
 
               {/* CATEGORY TAGS & SEVERITY SCORE Double panel */}
-              <div id="synthesis-meta" className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-white/5">
+              <div id="synthesis-meta" className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-neutral-100">
                 
                 {/* Category Tags */}
                 <div className="space-y-2.5">
-                  <div className="flex items-center gap-1 text-[10px] font-mono text-white/40 uppercase tracking-widest">
-                    <Tag className="w-3.5 h-3.5" />
+                  <div className="flex items-center gap-1 text-[10px] font-mono text-neutral-410 uppercase tracking-widest font-bold">
+                    <Tag className="w-3.5 h-3.5 text-neutral-400" />
                     <span>3. Category Tags</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {result.categoryTags.map((tag, idx) => (
-                      <span key={idx} className="font-mono text-xs bg-white/10 border border-white/15 px-3 py-1 rounded text-white font-semibold">
+                      <span key={idx} className="font-mono text-xs bg-neutral-105 border border-neutral-200 px-2.5 py-1 rounded text-neutral-600 font-medium">
                         #{tag}
                       </span>
                     ))}
@@ -330,38 +330,38 @@ ${result.categoryTags.join(", ")}
 
                 {/* Severity Score Column */}
                 <div className="space-y-2.5">
-                  <div className="flex items-center gap-1 text-[10px] font-mono text-white/40 uppercase tracking-widest">
-                    <ShieldAlert className="w-3.5 h-3.5" />
+                  <div className="flex items-center gap-1 text-[10px] font-mono text-neutral-410 uppercase tracking-widest font-bold">
+                    <ShieldAlert className="w-3.5 h-3.5 text-neutral-400" />
                     <span>4. Severity Score</span>
                   </div>
 
                   <div className="flex items-center gap-3">
                     {/* Raw Block Score Indicator */}
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1">
                       {[1, 2, 3, 4, 5].map((idx) => {
                         const isFilled = idx <= result.severityScore;
-                        let barColor = "bg-white/10";
+                        let barColor = "bg-neutral-100";
                         if (isFilled) {
-                          if (result.severityScore >= 5) barColor = "bg-rose-500";
-                          else if (result.severityScore === 4) barColor = "bg-orange-500";
-                          else if (result.severityScore === 3) barColor = "bg-amber-400";
-                          else barColor = "bg-sky-400";
+                          if (result.severityScore >= 5) barColor = "bg-rose-500 shadow-sm";
+                          else if (result.severityScore === 4) barColor = "bg-orange-500 shadow-sm";
+                          else if (result.severityScore === 3) barColor = "bg-amber-500 shadow-sm";
+                          else barColor = "bg-[#0078d4] shadow-sm";
                         }
                         return (
                           <div 
                             key={idx} 
-                            className={`w-7 h-2.5 rounded-sm border ${isFilled ? "border-transparent" : "border-white/10"} ${barColor}`}
+                            className={`w-7 h-2.5 rounded-sm border ${isFilled ? "border-transparent" : "border-neutral-200"} ${barColor}`}
                           />
                         );
                       })}
                     </div>
 
                     <div className="flex flex-col">
-                      <span className="text-sm font-extrabold text-white">
+                      <span className="text-sm font-extrabold text-neutral-900 select-none">
                         {result.severityScore} / 5
                       </span>
                       {severityStyle && (
-                        <span className="text-[10px] text-white/50 leading-none">
+                        <span className="text-[10px] text-neutral-550 leading-none select-none font-semibold">
                           {severityStyle.label}
                         </span>
                       )}
@@ -374,7 +374,7 @@ ${result.categoryTags.join(", ")}
 
             </div>
 
-            <div id="synthesis-card-footer" className="mt-6 pt-4 border-t border-white/5 text-[10px] text-white/40 font-mono flex items-center justify-between">
+            <div id="synthesis-card-footer" className="mt-6 pt-4 border-t border-neutral-100 text-[10px] text-neutral-400 font-mono flex items-center justify-between select-none font-semibold">
               <span>LEAD IT SOLUTIONS ARCHITECT PIPELINE</span>
               <span>COMPLIANCE STATUS: CHECKED</span>
             </div>
