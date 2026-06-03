@@ -1,6 +1,6 @@
 {
-  "name": "Remix: Microsoft Tech Intelligence",
-  "description": "An AI-powered intelligence portal for Microsoft product launches, executive updates, and market reports with active search-grounded reasoning.",
+  "name": "Microsoft Australia News Centre",
+  "description": "The official unified point of truth tracking Microsoft Corporation local infrastructure, whole-of-government licensing, executive updates, and grounded intelligence.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

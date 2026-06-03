@@ -133,20 +133,47 @@ export default function ResearchHub({ chatHistory, onSendMessage, isLoading }: R
 
                     {/* Sources Citations footer */}
                     {msg.sources && msg.sources.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-1.5 pl-1">
-                        <span className="text-[9px] font-mono text-neutral-400 uppercase tracking-wider font-semibold">Citations:</span>
-                        {msg.sources.map((src, sIdx) => (
-                          <a
-                            key={sIdx}
-                            href={src.url}
-                            target="_blank"
-                            rel="noreferrer noopener"
-                            className="inline-flex items-center gap-1 text-[10px] text-[#0078d4] hover:text-[#005a9e] hover:underline bg-white pl-2 pr-1.5 py-0.5 rounded border border-neutral-200 shadow-3xs font-semibold"
-                          >
-                            {src.title}
-                            <ExternalLink className="w-2 h-2" />
-                          </a>
-                        ))}
+                      <div className="flex flex-col gap-1.5 pl-1.5 pt-1.5 border-t border-neutral-100/50 mt-1.5">
+                        <span className="text-[9px] font-mono text-neutral-400 uppercase tracking-widest font-extrabold flex items-center gap-1">
+                          <span className="w-1 h-1 rounded-full bg-[#0078d4]"></span>
+                          Grounded Citations & Direct Sources:
+                        </span>
+                        <div className="flex flex-col gap-1">
+                          {msg.sources.map((src, sIdx) => {
+                            let rootDomain = "news.microsoft.com";
+                            try {
+                              if (src.url) {
+                                const u = new URL(src.url);
+                                rootDomain = u.hostname + (u.pathname && u.pathname !== "/" ? u.pathname : "");
+                                if (rootDomain.length > 55) {
+                                  rootDomain = rootDomain.substring(0, 52) + "...";
+                                }
+                              }
+                            } catch (e) {
+                              // fallback
+                            }
+
+                            return (
+                              <a
+                                key={sIdx}
+                                href={src.url}
+                                target="_blank"
+                                rel="noreferrer noopener"
+                                className="group/src flex flex-col gap-0.5 bg-neutral-50 hover:bg-[#0078d4]/5 border border-neutral-200/60 hover:border-[#0078d4]/20 rounded-lg p-2 transition-all text-left"
+                              >
+                                <div className="flex items-center justify-between gap-1.5">
+                                  <span className="text-[10px] font-bold text-neutral-800 group-hover/src:text-[#0078d4] leading-tight transition-colors">
+                                    {src.title}
+                                  </span>
+                                  <ExternalLink className="w-2.5 h-2.5 text-neutral-400 group-hover/src:text-[#0078d4] shrink-0 transition-colors" />
+                                </div>
+                                <span className="text-[8.5px] font-mono text-neutral-400 group-hover/src:text-neutral-500 leading-none truncate mt-0.5">
+                                  {src.url || "https://news.microsoft.com/en-au/recent-news/"}
+                                </span>
+                              </a>
+                            );
+                          })}
+                        </div>
                       </div>
                     )}
                   </div>

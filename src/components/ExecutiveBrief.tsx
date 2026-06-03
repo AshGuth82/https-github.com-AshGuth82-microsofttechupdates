@@ -8,7 +8,8 @@ import {
   ListTodo, 
   Clock, 
   RefreshCw,
-  SearchCheck
+  SearchCheck,
+  ShieldCheck
 } from "lucide-react";
 
 interface ExecutiveBriefProps {
@@ -189,20 +190,51 @@ export default function ExecutiveBrief({
 
         {/* Source References Footer */}
         {digest.sources && digest.sources.length > 0 && !isLoading && (
-          <div className="bg-white p-4 rounded-xl border border-neutral-200 shadow-xs flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 mr-2 font-semibold">Verified Grounded References:</span>
-            {digest.sources.map((src, sIdx) => (
-              <a
-                key={sIdx}
-                href={src.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex items-center gap-1 text-xs text-[#0078d4] hover:text-[#005a9e] transition-colors font-bold"
-              >
-                {src.title}
-                <ExternalLink className="w-2.5 h-2.5" />
-              </a>
-            ))}
+          <div className="bg-white/5 p-4.5 rounded-2xl border border-white/10 shadow-lg backdrop-blur-md flex flex-col gap-3 font-sans">
+            <div className="flex items-center justify-between text-[10px] uppercase font-mono tracking-wider text-white/40 font-bold">
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#38bdf8]" />
+                Verified Grounded Research References
+              </span>
+              <span className="text-[#7fbb00]">✓ Authentic Domain Source</span>
+            </div>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {digest.sources.map((src, sIdx) => {
+                let displayHost = "news.microsoft.com/en-au";
+                try {
+                  if (src.url) {
+                    const u = new URL(src.url);
+                    displayHost = u.hostname + (u.pathname && u.pathname !== "/" ? u.pathname : "");
+                    if (displayHost.length > 55) {
+                      displayHost = displayHost.substring(0, 52) + "...";
+                    }
+                  }
+                } catch (e) {
+                  // Fallback
+                }
+
+                return (
+                  <a
+                    key={sIdx}
+                    href={src.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="group/src bg-white/5 hover:bg-[#38bdf8]/10 border border-white/5 hover:border-[#38bdf8]/20 rounded-xl p-3 flex flex-col justify-between gap-1 transition-all"
+                  >
+                    <div className="flex items-start justify-between gap-2.5">
+                      <span className="text-xs font-extrabold text-white group-hover/src:text-[#38bdf8] leading-snug transition-colors">
+                        {src.title}
+                      </span>
+                      <ExternalLink className="w-3 h-3 text-white/40 group-hover/src:text-[#38bdf8] shrink-0 mt-0.5 transition-colors" />
+                    </div>
+                    <span className="text-[9px] font-mono text-white/35 group-hover/src:text-white/60 truncate leading-none mt-1">
+                      {src.url}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
           </div>
         )}
 

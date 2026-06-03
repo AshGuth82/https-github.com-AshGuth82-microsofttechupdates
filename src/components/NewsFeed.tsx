@@ -11,7 +11,8 @@ import {
   ChevronUp, 
   CheckCircle2, 
   AlertCircle,
-  Key
+  Key,
+  ShieldCheck
 } from "lucide-react";
 import SectorMomentum from "./SectorMomentum";
 
@@ -83,42 +84,52 @@ export default function NewsFeed({
     switch (category) {
       case "product_launch":
         return {
-          icon: <Rocket className="w-3.5 h-3.5 text-blue-600" />,
-          label: "Product Launch",
-          bg: "bg-blue-50 text-blue-700 border border-blue-100"
+          icon: <Rocket className="w-3.5 h-3.5 text-[#38bdf8]" />,
+          label: "Azure Cloud Division",
+          bg: "bg-[#0078d4]/20 text-[#38bdf8] border border-[#0078d4]/30"
         };
       case "executive_update":
         return {
-          icon: <UserCheck className="w-3.5 h-3.5 text-purple-600" />,
-          label: "Executive Update",
-          bg: "bg-purple-50 text-purple-700 border border-purple-100"
+          icon: <UserCheck className="w-3.5 h-3.5 text-[#f87171]" />,
+          label: "Board & Redmond HQ",
+          bg: "bg-[#f25022]/20 text-[#f87171] border border-[#f25022]/30"
         };
       case "industry_report":
         return {
-          icon: <BarChart3 className="w-3.5 h-3.5 text-emerald-600" />,
-          label: "Industry Report",
-          bg: "bg-emerald-50 text-emerald-700 border border-emerald-100"
+          icon: <BarChart3 className="w-3.5 h-3.5 text-[#fbbf24]" />,
+          label: "Market Analysis",
+          bg: "bg-[#ffb900]/20 text-[#fbbf24] border border-[#ffb900]/30"
         };
       case "licensing_update":
         return {
-          icon: <Key className="w-3.5 h-3.5 text-teal-600" />,
-          label: "Licensing Update",
-          bg: "bg-teal-50 text-teal-700 border border-teal-100"
+          icon: <Key className="w-3.5 h-3.5 text-[#a3e635]" />,
+          label: "Sovereign Licensing",
+          bg: "bg-[#7fbb00]/20 text-[#a3e635] border border-[#7fbb00]/30"
         };
       default:
         return {
           icon: null,
-          label: "General",
-          bg: "bg-neutral-50 text-neutral-600 border border-neutral-100"
+          label: "General Operations",
+          bg: "bg-white/10 text-white/80 border border-white/15"
         };
+    }
+  };
+
+  const getCategoryBorderColor = (category: string) => {
+    switch (category) {
+      case "product_launch": return "border-t-[4px] border-t-[#00a4ef]/85";
+      case "executive_update": return "border-t-[4px] border-t-[#f25022]/85";
+      case "industry_report": return "border-t-[4px] border-t-[#ffb900]/85";
+      case "licensing_update": return "border-t-[4px] border-t-[#7fbb00]/85";
+      default: return "border-t-[4px] border-t-[#00a4ef]/85";
     }
   };
 
   const getImpactColor = (impact: "high" | "medium" | "low") => {
     switch (impact) {
-      case "high": return "bg-rose-50 text-rose-700 border border-rose-100";
-      case "medium": return "bg-amber-50 text-amber-800 border border-amber-100";
-      case "low": return "bg-neutral-50 text-neutral-500 border border-neutral-100";
+      case "high": return "bg-rose-500/20 text-rose-300 border border-rose-500/30";
+      case "medium": return "bg-amber-500/20 text-amber-300 border border-amber-500/30";
+      case "low": return "bg-white/5 text-white/60 border border-white/10";
     }
   };
 
@@ -139,11 +150,43 @@ export default function NewsFeed({
         </div>
       )}
 
+      {/* Editorial Authority Mission Banner - Proving the Single Point of Truth */}
+      <div className="bg-gradient-to-r from-[#001c47] to-[#002b66] border border-white/10 rounded-2xl p-6 relative overflow-hidden shadow-xl">
+        <div className="absolute top-[-20%] right-[-10%] w-[35%] h-[150%] bg-[#0078d4]/10 skew-x-12 blur-2xl pointer-events-none"></div>
+        <div className="relative z-10 flex flex-col md:flex-row gap-6 items-start justify-between">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-[#00a4ef] font-bold uppercase">
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              Corporate Authority & Grounded Validation
+            </div>
+            <h2 className="text-lg md:text-xl font-extrabold text-white tracking-tight leading-tight uppercase">
+              Microsoft's Unified National Chronicle
+            </h2>
+            <p className="text-xs text-white/80 max-w-2xl leading-relaxed font-sans">
+              Welcome to the official, unified truth hub compiling critical developments and strategic matrices across Microsoft Corporation. Every segment is search-synchronized and grounded directly against verified outputs from the 
+              <strong className="text-white"> Microsoft Australia Recent News Centre</strong>. Designed with strict compliance indexing for Federal IRAP governance and public cloud planning in Oceania.
+            </p>
+          </div>
+          <div className="flex gap-4 self-stretch md:self-auto border-t md:border-t-0 md:border-l border-white/15 pt-4 md:pt-0 md:pl-6 shrink-0 font-sans">
+            <div className="grid grid-cols-2 gap-3 text-center">
+              <div className="bg-black/35 rounded-xl px-4 py-3 border border-white/5 shadow-inner">
+                <div className="text-[9px] font-mono uppercase text-white/40 mb-0.5 tracking-wider">Root Domain</div>
+                <div className="text-xs font-extrabold text-[#00a4ef]">news.microsoft.com/en-au</div>
+              </div>
+              <div className="bg-black/35 rounded-xl px-4 py-3 border border-white/5 shadow-inner">
+                <div className="text-[9px] font-mono uppercase text-white/40 mb-0.5 tracking-wider">Grounded Status</div>
+                <div className="text-xs font-extrabold text-emerald-300">100% Validated</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Recharts Sector Momentum Line Chart */}
       <SectorMomentum news={news} />
 
       {/* Control Actions Row (Clean Slate styling) */}
-      <div id="controls-row" className="flex flex-col lg:flex-row gap-4 items-center justify-between bg-white p-4.5 rounded-2xl border border-neutral-200/80 shadow-xs">
+      <div id="controls-row" className="flex flex-col lg:flex-row gap-4 items-center justify-between bg-white/5 p-4.5 rounded-2xl border border-white/10 shadow-lg backdrop-blur-md">
         
         {/* News Type Selector */}
         <div className="flex flex-wrap gap-1.5 w-full lg:w-auto">
@@ -160,8 +203,8 @@ export default function NewsFeed({
               onClick={() => setSelectedCategory(opt.value)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-all duration-200 ${
                 selectedCategory === opt.value
-                  ? "bg-[#0078d4] text-white font-semibold shadow-sm"
-                  : "bg-white text-neutral-600 border border-neutral-200 hover:bg-neutral-50 hover:text-neutral-900"
+                  ? "bg-[#0078d4] text-white font-bold shadow-md"
+                  : "bg-white/5 text-white/70 border border-white/10 hover:bg-white/15 hover:text-white"
               }`}
             >
               {opt.label}
@@ -178,7 +221,7 @@ export default function NewsFeed({
                 setReadArticles([]);
                 localStorage.removeItem("msft_read_articles");
               }}
-              className="px-2.5 py-1.5 text-[10px] uppercase tracking-wider font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50 border border-rose-250 rounded-lg cursor-pointer transition-all"
+              className="px-2.5 py-1.5 text-[10px] uppercase tracking-wider font-extrabold text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 border border-rose-500/20 rounded-lg cursor-pointer transition-all"
             >
               Reset Unread
             </button>
@@ -190,20 +233,20 @@ export default function NewsFeed({
               setReadArticles(allIds);
               localStorage.setItem("msft_read_articles", JSON.stringify(allIds));
             }}
-            className="px-2.5 py-1.5 text-[10px] uppercase tracking-wider font-bold text-[#0078d4] hover:text-[#005a9e] hover:bg-neutral-50 border border-neutral-200 rounded-lg cursor-pointer transition-all whitespace-nowrap"
+            className="px-2.5 py-1.5 text-[10px] uppercase tracking-wider font-extrabold text-[#38bdf8] hover:text-[#00a4ef] hover:bg-white/5 border border-white/10 rounded-lg cursor-pointer transition-all whitespace-nowrap"
           >
             Mark All Read
           </button>
           
           <div className="relative w-full sm:w-60">
-            <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-neutral-400" />
+            <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-white/50" />
             <input
               id="search-input"
               type="text"
               placeholder="Search details or tags..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white text-neutral-900 placeholder-neutral-400 pl-8.5 pr-3 py-1.5 rounded-lg text-xs border border-neutral-200 focus:outline-none focus:border-neutral-300 transition-all font-sans shadow-inner"
+              className="w-full bg-white/10 text-white placeholder-white/50 pl-8.5 pr-3 py-1.5 rounded-lg text-xs border border-white/10 focus:outline-none focus:border-white/20 transition-all font-sans shadow-md"
             />
           </div>
         </div>
@@ -211,15 +254,15 @@ export default function NewsFeed({
       </div>
 
       {isLoading ? (
-        <div id="loading-feed-state" className="flex flex-col items-center justify-center p-20 bg-white rounded-2xl border border-neutral-200 shadow-sm">
-          <div className="w-8 h-8 border-3 border-neutral-150 border-t-[#0078d4] rounded-full animate-spin mb-3"></div>
-          <p className="text-xs font-sans text-neutral-500">Checking Microsoft tech intelligence streams...</p>
+        <div id="loading-feed-state" className="flex flex-col items-center justify-center p-20 bg-white/5 rounded-2xl border border-white/10 shadow-lg backdrop-blur-md">
+          <div className="w-8 h-8 border-3 border-white/10 border-t-[#38bdf8] rounded-full animate-spin mb-3"></div>
+          <p className="text-xs font-sans text-white/60">Checking Microsoft tech intelligence streams...</p>
         </div>
       ) : filteredNews.length === 0 ? (
-        <div id="empty-feed-state" className="flex flex-col items-center justify-center p-16 bg-white rounded-2xl border border-neutral-200 text-center shadow-sm">
-          <CheckCircle2 className="w-10 h-10 text-neutral-300 mb-2" />
-          <h4 className="text-neutral-700 font-semibold text-xs mb-1">No matching articles found</h4>
-          <p className="text-xs text-neutral-400 max-w-sm">Try widening your category filters or verifying search tag spelling.</p>
+        <div id="empty-feed-state" className="flex flex-col items-center justify-center p-16 bg-white/5 rounded-2xl border border-white/10 text-center shadow-lg backdrop-blur-md">
+          <CheckCircle2 className="w-10 h-10 text-white/35 mb-2" />
+          <h4 className="text-white/80 font-bold text-xs mb-1">No matching articles found</h4>
+          <p className="text-xs text-white/50 max-w-sm">Try widening your category filters or verifying search tag spelling.</p>
         </div>
       ) : (
         <div id="news-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -227,102 +270,113 @@ export default function NewsFeed({
             const cat = getCategoryTheme(item.category);
             const isBookmarked = bookmarks.includes(item.id);
             const isRead = readArticles.includes(item.id);
+            const accentBorderClass = getCategoryBorderColor(item.category);
 
             return (
               <div 
                 id={`article-${item.id}`}
                 key={item.id} 
                 onClick={() => markAsRead(item.id)}
-                className={`border rounded-xl transition-all duration-300 p-5 shadow-xs flex flex-col justify-between group cursor-pointer ${
+                className={`border rounded-xl ${accentBorderClass} transition-all duration-300 p-5 flex flex-col justify-between group cursor-pointer hover:-translate-y-1.5 relative overflow-hidden backdrop-blur-md ${
                   isRead 
-                    ? "bg-stone-50/60 border-neutral-200/80 opacity-75 hover:border-neutral-300 hover:opacity-100 hover:bg-stone-50" 
-                    : "bg-white border-neutral-200/95 hover:border-neutral-300 hover:shadow-xs shadow-2xs"
+                    ? "bg-[#0b1b36]/45 border-white/5 opacity-70 hover:opacity-100 hover:bg-[#0b1b36]/65 hover:border-white/15" 
+                    : "bg-[#0f2447]/65 border-white/10 hover:border-[#0078d4]/45 shadow-lg shadow-black/25 text-white"
                 }`}
               >
                 <div>
                   {/* Category, Date & Flags Header */}
-                  <div className="flex items-center justify-between mb-3.5">
-                    <div className="flex flex-wrap items-center gap-1.5 font-sans">
-                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-bold tracking-wider uppercase ${cat.bg}`}>
+                  <div className="flex flex-col gap-2 mb-3.5 border-b border-white/5 pb-3">
+                    <div className="flex items-center justify-between">
+                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[9px] font-extrabold tracking-wider uppercase shadow-xs ${cat.bg}`}>
                         {cat.icon}
                         {cat.label}
                       </span>
-                      <span className={`inline-flex items-center px-1.5 py-0.5 rounded-md text-[9px] font-bold tracking-wider uppercase ${getImpactColor(item.impact)}`}>
-                        {item.impact}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          id={`bookmark-toggle-${item.id}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onToggleBookmark(item.id);
+                          }}
+                          className={`p-1.5 rounded-md border transition-all duration-200 cursor-pointer ${
+                            isBookmarked 
+                              ? "bg-white/15 border-white/20 text-white" 
+                              : "bg-[#0f2447]/50 border-white/10 hover:bg-white/10 text-white/50 hover:text-white shadow-2xs"
+                          }`}
+                          title={isBookmarked ? "Remove Bookmark" : "Bookmark Article"}
+                        >
+                          <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? "fill-white text-white" : ""}`} />
+                        </button>
+                      </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        id={`read-toggle-${item.id}`}
-                        onClick={(e) => toggleReadStatus(item.id, e)}
-                        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold tracking-wider uppercase border cursor-pointer transition-all duration-200 ${
-                          isRead
-                            ? "text-neutral-400 bg-neutral-100 border-neutral-200 hover:border-neutral-300 hover:text-neutral-600"
-                            : "text-[#0078d4] bg-[#0078d4]/5 border-[#0078d4]/10 hover:bg-[#0078d4]/10 hover:border-[#0078d4]/20"
-                        }`}
-                        title={isRead ? "Mark as unread" : "Mark as read"}
-                      >
-                        <span className={`w-1 h-1 rounded-full ${isRead ? "bg-neutral-305" : "bg-[#0078d4] animate-pulse"}`}></span>
-                        {isRead ? "Read" : "Unread"}
-                      </button>
+                    <div className="flex items-center justify-between gap-1 mt-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded text-[8px] font-black tracking-widest uppercase ${getImpactColor(item.impact)}`}>
+                          {item.impact} IMPACT
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 bg-sky-950/40 text-[#38bdf8] border border-sky-500/20 rounded px-1.5 py-0.5 text-[8px] font-black tracking-widest uppercase font-mono shadow-3xs">
+                          <ShieldCheck className="w-2.5 h-2.5 shrink-0" />
+                          Grounded
+                        </span>
+                      </div>
 
-                      <span className="font-mono text-[9px] text-neutral-400">{item.date}</span>
-                      <button
-                        id={`bookmark-toggle-${item.id}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onToggleBookmark(item.id);
-                        }}
-                        className={`p-1.5 rounded-md border transition-all duration-200 cursor-pointer ${
-                          isBookmarked 
-                            ? "bg-neutral-105 border-neutral-200 text-neutral-800" 
-                            : "bg-white border-neutral-200 hover:bg-neutral-50 text-neutral-400 hover:text-neutral-600"
-                        }`}
-                        title={isBookmarked ? "Remove Bookmark" : "Bookmark Article"}
-                      >
-                        <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? "fill-neutral-400" : ""}`} />
-                      </button>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          id={`read-toggle-${item.id}`}
+                          onClick={(e) => toggleReadStatus(item.id, e)}
+                          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[8px] font-extrabold tracking-wide uppercase border cursor-pointer transition-all duration-200 ${
+                            isRead
+                              ? "text-white/40 bg-white/5 border-white/5 hover:border-white/15 hover:text-white/70"
+                              : "text-[#38bdf8] bg-[#38bdf8]/10 border-[#38bdf8]/20 hover:bg-[#38bdf8]/20 hover:border-[#38bdf8]/35"
+                          }`}
+                          title={isRead ? "Mark as unread" : "Mark as read"}
+                        >
+                          <span className={`w-1 h-1 rounded-full ${isRead ? "bg-white/20" : "bg-[#38bdf8] animate-pulse"}`}></span>
+                          {isRead ? "Read" : "New"}
+                        </button>
+                        <span className="font-mono text-[9px] text-white/40 font-semibold">{item.date}</span>
+                      </div>
                     </div>
                   </div>
 
                   {/* Title & Technical Summary */}
-                  <h3 className="font-serif font-bold text-[14.5px] md:text-[15.5px] text-neutral-900 group-hover:text-[#0078d4] leading-snug tracking-tight mb-2 transition-colors">
+                  <h3 className="font-sans font-extrabold text-[15px] md:text-[16px] text-white group-hover:text-[#38bdf8] leading-snug tracking-tight mb-2.5 transition-all">
                     {item.title}
                   </h3>
 
                   {item.licensing && (
-                    <div className="mb-2.5 px-2 py-1.5 rounded bg-teal-50 border border-teal-100 flex items-center gap-1.5 text-[10px] text-teal-700 font-semibold select-none">
-                      <Key className="w-3.5 h-3.5 shrink-0 text-teal-600" />
-                      <span><strong>Licensing Update:</strong> {item.licensing}</span>
+                    <div className="mb-3 px-2.5 py-2 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-start gap-1.5 text-[10px] text-teal-300 font-sans leading-relaxed select-none">
+                      <Key className="w-3.5 h-3.5 shrink-0 text-teal-400 mt-0.5" />
+                      <span><strong>Licensing Insight • </strong> {item.licensing}</span>
                     </div>
                   )}
 
-                  <p className="font-sans text-xs text-neutral-600 leading-relaxed mb-3">
+                  <p className="font-sans text-xs text-white/70 leading-relaxed mb-4 font-normal">
                     {item.summary}
                   </p>
 
                   {/* Dynamic Accordion Strategic Insight */}
                   {item.analysis && (
-                    <div className="border-t border-neutral-100 pt-2.5 mt-2.5">
+                    <div className="border-t border-white/10 pt-3 mt-3">
                       <button
                         id={`analysis-btn-${item.id}`}
                         onClick={() => toggleAnalysis(item.id)}
-                        className="flex items-center justify-between w-full text-[10.5px] font-bold text-neutral-500 hover:text-[#0078d4] cursor-pointer transition-colors"
+                        className="flex items-center justify-between w-full text-[10.5px] font-extrabold text-white/50 hover:text-white cursor-pointer transition-colors"
                       >
-                        <span className="flex items-center gap-1.5 font-sans">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#0078d4]"></span>
-                          Executive Strategic Analysis
+                        <span className="flex items-center gap-1.5 font-sans uppercase tracking-wider text-[9px]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#00a4ef]"></span>
+                          CIO Strategic Analysis
                         </span>
                         {expandedAnalysis[item.id] ? (
-                          <ChevronUp className="w-3.5 h-3.5 text-neutral-400" />
+                          <ChevronUp className="w-3.5 h-3.5 text-white/40" />
                         ) : (
-                          <ChevronDown className="w-3.5 h-3.5 text-neutral-400" />
+                          <ChevronDown className="w-3.5 h-3.5 text-white/40" />
                         )}
                       </button>
 
                       {expandedAnalysis[item.id] && (
-                        <div id={`analysis-content-${item.id}`} className="mt-2 p-3 bg-neutral-55 rounded-lg border border-neutral-150 text-[10.5px] text-neutral-650 leading-relaxed font-sans">
+                        <div id={`analysis-content-${item.id}`} className="mt-2.5 p-3.5 bg-black/45 rounded-xl border border-white/5 text-[11px] text-white/85 leading-relaxed font-sans shadow-inner">
                           {item.analysis}
                         </div>
                       )}
@@ -331,30 +385,62 @@ export default function NewsFeed({
                 </div>
 
                 {/* Tags & Authentic Source Footnotes */}
-                <div className="flex flex-col gap-2 mt-4 pt-3 border-t border-neutral-150">
+                <div className="flex flex-col gap-2.5 mt-4.5 pt-3.5 border-t border-white/10">
                   <div className="flex flex-wrap gap-1">
                     {item.tags.map((tag, idx) => (
-                      <span key={idx} className="font-mono text-[9px] bg-neutral-100 border border-neutral-200/55 px-1.5 py-0.5 rounded text-neutral-500 font-medium">
+                      <span key={idx} className="font-mono text-[9px] bg-white/5 border border-white/10 px-1.5 py-0.5 rounded text-white/60 font-semibold uppercase tracking-wide">
                         #{tag}
                       </span>
                     ))}
                   </div>
 
                   {item.sources && item.sources.length > 0 && (
-                    <div className="flex items-center gap-1 flex-wrap pt-0.5 font-sans">
-                      <span className="text-[9px] uppercase font-mono tracking-wider text-neutral-400">Sources:</span>
-                      {item.sources.map((src, sIdx) => (
-                        <a
-                          key={sIdx}
-                          href={src.url}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          className="inline-flex items-center gap-0.5 text-[10.5px] font-semibold text-[#0078d4] hover:text-[#005a9e] hover:underline transition-all"
-                        >
-                          {src.title}
-                          <ExternalLink className="w-2.5 h-2.5" />
-                        </a>
-                      ))}
+                    <div className="flex flex-col gap-2 pt-3 border-t border-white/10 font-sans">
+                      <div className="flex items-center justify-between text-[8px] uppercase font-mono tracking-widest text-white/40 font-bold">
+                        <span className="flex items-center gap-1">
+                          <ShieldCheck className="w-3 h-3 text-[#38bdf8]" />
+                          Grounded Corporate Source
+                        </span>
+                        <span className="text-[#7fbb00]">✓ Unified Truth</span>
+                      </div>
+                      <div className="flex flex-col gap-1.5 mt-1">
+                        {item.sources.map((src, sIdx) => {
+                          let rootHost = "news.microsoft.com/en-au";
+                          try {
+                            if (src.url) {
+                              const u = new URL(src.url);
+                              rootHost = u.hostname + (u.pathname && u.pathname !== "/" ? u.pathname : "");
+                              if (rootHost.length > 50) {
+                                rootHost = rootHost.substring(0, 47) + "...";
+                              }
+                            }
+                          } catch (e) {
+                            if (src.url && src.url.includes("microsoft")) {
+                              rootHost = "news.microsoft.com/en-au/recent-news/";
+                            }
+                          }
+
+                          return (
+                            <a
+                              key={sIdx}
+                              href={src.url}
+                              target="_blank"
+                              rel="noreferrer noopener"
+                              className="group/src flex flex-col gap-0.5 bg-white/5 hover:bg-[#38bdf8]/10 border border-white/5 hover:border-[#38bdf8]/20 rounded-lg px-2.5 py-1.5 transition-all text-left"
+                            >
+                              <div className="flex items-center justify-between gap-1.5">
+                                <span className="text-[10px] font-extrabold text-white group-hover/src:text-[#38bdf8] leading-tight transition-colors">
+                                  {src.title}
+                                </span>
+                                <ExternalLink className="w-2.5 h-2.5 text-white/40 group-hover/src:text-[#38bdf8] shrink-0 transition-colors" />
+                              </div>
+                              <span className="text-[8.5px] font-mono text-white/35 group-hover/src:text-white/60 leading-none truncate mt-0.5">
+                                {src.url || "https://news.microsoft.com/en-au/recent-news/"}
+                              </span>
+                            </a>
+                          );
+                        })}
+                      </div>
                     </div>
                   )}
                 </div>

@@ -202,23 +202,23 @@ export default function App() {
       <div className="absolute top-[30%] left-[25%] w-[40%] h-[40%] bg-[#7fbb00]/5 blur-[140px] rounded-full pointer-events-none z-0"></div>
 
       {/* Primary Workspace Header */}
-      <header id="primary-header" className="relative z-20 border-b border-white/10 bg-black/10 backdrop-blur-md sticky top-0 px-4 py-5 md:py-6">
+      <header id="primary-header" className="relative z-20 border-b border-white/10 bg-black/30 backdrop-blur-lg sticky top-0 px-4 py-5 md:py-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           
           <div>
             <div className="flex items-center gap-3 mb-1.5">
-              <div className="w-5 h-5 grid grid-cols-2 gap-0.5">
+              <div className="w-6 h-6 grid grid-cols-2 gap-0.5 shrink-0 shadow-sm">
                 <div className="bg-[#f25022] w-full h-full"></div>
                 <div className="bg-[#7fbb00] w-full h-full"></div>
                 <div className="bg-[#00a4ef] w-full h-full"></div>
                 <div className="bg-[#ffb900] w-full h-full"></div>
               </div>
-              <h1 className="text-xl md:text-2xl font-bold tracking-tight text-white font-sans uppercase">
-                Microsoft Tech Intelligence
+              <h1 className="text-xl md:text-2xl font-extrabold tracking-tight text-white font-sans">
+                MICROSOFT <span className="text-[#00a4ef]">AUSTRALIA</span> NEWS CENTRE
               </h1>
             </div>
-            <p className="text-xs text-white/60 max-w-xl font-sans leading-relaxed">
-              Synthesized, multi-modal technology insights tracking Microsoft product initiatives, licensing updates, executive rulings, and grounded reports.
+            <p className="text-xs text-white/70 max-w-2xl font-sans leading-relaxed">
+              The unified, authoritative single point of truth across Microsoft Corporation. Harnessing live regional intelligence pipelines tracking local secure cloud nodes, sovereign security, whole-of-government licensing alliances, and national workforce enablement.
             </p>
           </div>
 
@@ -227,12 +227,12 @@ export default function App() {
             {isConfigured ? (
               <div id="service-badge" className="inline-flex items-center gap-2 bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 rounded-full px-3.5 py-1 text-xs font-semibold backdrop-blur-md">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                Silicon Grounding Active
+                Sovereign Pipeline Active
               </div>
             ) : (
               <div id="service-badge" className="inline-flex items-center gap-2 bg-amber-500/15 text-amber-300 border border-amber-500/20 rounded-full px-3.5 py-1 text-xs font-semibold backdrop-blur-md">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                Intelligence Sandbox
+                Sovereign Sandbox Active
               </div>
             )}
 
@@ -314,11 +314,11 @@ export default function App() {
         <div className="flex border-b border-white/10">
           <nav id="nav-tabs" className="flex flex-wrap gap-1.5 -mb-px pb-2">
             {[
-              { id: "news", label: "Intelligence & Licensing Feed", icon: <Flame className="w-4 h-4" /> },
-              { id: "brief", label: "CIO & Licensing Synthesis", icon: <Compass className="w-4 h-4" /> },
-              { id: "analyzer", label: "Architect Raw RSS Analyzer", icon: <Sparkles className="w-4 h-4" /> },
-              { id: "chat", label: "Guided Q&A Explorer", icon: <HelpCircle className="w-4 h-4" /> },
-              { id: "bookmarks", label: "Saved Intelligence", icon: <BookMarked className="w-4 h-4" /> }
+              { id: "news", label: "Official News Feed", icon: <Flame className="w-4 h-4" /> },
+              { id: "brief", label: "Sovereign Briefing Terminal", icon: <Compass className="w-4 h-4" /> },
+              { id: "analyzer", label: "Press Release Analyzer", icon: <Sparkles className="w-4 h-4" /> },
+              { id: "chat", label: "Interactive Truth Explorer", icon: <HelpCircle className="w-4 h-4" /> },
+              { id: "bookmarks", label: "Sovereign Briefcase Queue", icon: <BookMarked className="w-4 h-4" /> }
             ].map(tab => (
               <button
                 id={`tab-btn-${tab.id}`}
@@ -425,19 +425,44 @@ export default function App() {
                             <h4 className="text-sm font-bold text-white mb-2 leading-snug">{item.title}</h4>
                             <p className="text-xs text-white/60 leading-relaxed mb-4">{item.summary}</p>
                           </div>
-                          <div className="flex gap-2.5 items-center flex-wrap pt-3.5 border-t border-white/5">
-                            {item.sources && item.sources.map((src, i) => (
-                              <a 
-                                key={i}
-                                href={src.url}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                                className="text-[11px] text-blue-300 hover:underline inline-flex items-center gap-1 font-semibold"
-                              >
-                                {src.title}
-                                <ArrowUpRight className="w-2.5 h-2.5" />
-                              </a>
-                            ))}
+                          <div className="flex flex-col gap-1.5 pt-3.5 border-t border-white/5 font-sans w-full">
+                            <span className="text-[9px] uppercase font-mono tracking-widest text-white/40 font-bold">Grounded Source Documents</span>
+                            <div className="flex flex-col gap-1">
+                              {item.sources && item.sources.map((src, i) => {
+                                let displayUrl = "news.microsoft.com";
+                                try {
+                                  if (src.url) {
+                                    const u = new URL(src.url);
+                                    displayUrl = u.hostname + (u.pathname && u.pathname !== "/" ? u.pathname : "");
+                                    if (displayUrl.length > 50) {
+                                      displayUrl = displayUrl.substring(0, 47) + "...";
+                                    }
+                                  }
+                                } catch (e) {
+                                  // fallback
+                                }
+
+                                return (
+                                  <a 
+                                    key={i}
+                                    href={src.url}
+                                    target="_blank"
+                                    rel="noreferrer noopener"
+                                    className="group/src flex flex-col gap-0.5 bg-white/5 hover:bg-[#38bdf8]/10 border border-white/5 hover:border-[#38bdf8]/25 rounded-lg px-2 py-1.5 transition-all text-left"
+                                  >
+                                    <div className="flex items-center justify-between gap-1">
+                                      <span className="text-[10px] font-bold text-white group-hover/src:text-[#38bdf8] leading-tight">
+                                        {src.title}
+                                      </span>
+                                      <ArrowUpRight className="w-3 h-3 text-white/40 group-hover/src:text-[#38bdf8] shrink-0" />
+                                    </div>
+                                    <span className="text-[8.5px] font-mono text-white/35 group-hover/src:text-white/60 truncate leading-none mt-0.5">
+                                      {src.url}
+                                    </span>
+                                  </a>
+                                );
+                              })}
+                            </div>
                           </div>
                         </div>
                       ))}
