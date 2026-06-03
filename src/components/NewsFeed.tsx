@@ -272,6 +272,10 @@ export default function NewsFeed({
             const isBookmarked = bookmarks.includes(item.id);
             const isRead = readArticles.includes(item.id);
             const accentBorderClass = getCategoryBorderColor(item.category);
+            
+            // Estimate read time based on summary word count (~30 words per minute for dense brief summaries)
+            const wordCount = (item.summary || "").trim().split(/\s+/).filter(Boolean).length;
+            const readTimeMin = Math.max(1, Math.ceil(wordCount / 30));
 
             return (
               <div 
@@ -341,7 +345,11 @@ export default function NewsFeed({
                           <span className={`w-1 h-1 rounded-full ${isRead ? "bg-white/20" : "bg-[#38bdf8] animate-pulse"}`}></span>
                           {isRead ? "Read" : "New"}
                         </button>
-                        <span className="font-mono text-[9px] text-white/40 font-semibold">{item.date}</span>
+                        <span className="font-mono text-[9px] text-white/40 font-semibold inline-flex items-center gap-1 select-none">
+                          <span>{item.date}</span>
+                          <span className="text-white/20">•</span>
+                          <span className="text-[#38bdf8] font-bold">{readTimeMin} min read</span>
+                        </span>
                       </div>
                     </div>
                   </div>
