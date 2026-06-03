@@ -67,7 +67,8 @@ export default function NewsFeed({
     });
   };
 
-  const toggleAnalysis = (id: string) => {
+  const toggleAnalysis = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
     setExpandedAnalysis(prev => ({ ...prev, [id]: !prev[id] }));
   };
 
@@ -276,8 +277,13 @@ export default function NewsFeed({
               <div 
                 id={`article-${item.id}`}
                 key={item.id} 
-                onClick={() => markAsRead(item.id)}
-                className={`border rounded-xl ${accentBorderClass} transition-all duration-300 p-5 flex flex-col justify-between group cursor-pointer hover:-translate-y-1.5 relative overflow-hidden backdrop-blur-md ${
+                onClick={() => {
+                  markAsRead(item.id);
+                  const primaryUrl = item.sources?.[0]?.url || "https://news.microsoft.com/en-au/recent-news/";
+                  window.open(primaryUrl, "_blank", "noopener,noreferrer");
+                }}
+                title={`Click to read official source: ${item.title}`}
+                className={`border rounded-xl ${accentBorderClass} transition-all duration-300 p-5 flex flex-col justify-between group cursor-pointer hover:-translate-y-1.5 hover:border-[#38bdf8]/50 hover:shadow-xl hover:shadow-[#0078d4]/10 relative overflow-hidden backdrop-blur-md ${
                   isRead 
                     ? "bg-[#0b1b36]/45 border-white/5 opacity-70 hover:opacity-100 hover:bg-[#0b1b36]/65 hover:border-white/15" 
                     : "bg-[#0f2447]/65 border-white/10 hover:border-[#0078d4]/45 shadow-lg shadow-black/25 text-white"
@@ -361,7 +367,7 @@ export default function NewsFeed({
                     <div className="border-t border-white/10 pt-3 mt-3">
                       <button
                         id={`analysis-btn-${item.id}`}
-                        onClick={() => toggleAnalysis(item.id)}
+                        onClick={(e) => toggleAnalysis(item.id, e)}
                         className="flex items-center justify-between w-full text-[10.5px] font-extrabold text-white/50 hover:text-white cursor-pointer transition-colors"
                       >
                         <span className="flex items-center gap-1.5 font-sans uppercase tracking-wider text-[9px]">
@@ -403,7 +409,7 @@ export default function NewsFeed({
                         </span>
                         <span className="text-[#7fbb00]">✓ Unified Truth</span>
                       </div>
-                      <div className="flex flex-col gap-1.5 mt-1">
+                      <div className="flex flex-col gap-1.5 mt-1 font-sans">
                         {item.sources.map((src, sIdx) => {
                           let rootHost = "news.microsoft.com/en-au";
                           try {
@@ -426,6 +432,9 @@ export default function NewsFeed({
                               href={src.url}
                               target="_blank"
                               rel="noreferrer noopener"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                              }}
                               className="group/src flex flex-col gap-0.5 bg-white/5 hover:bg-[#38bdf8]/10 border border-white/5 hover:border-[#38bdf8]/20 rounded-lg px-2.5 py-1.5 transition-all text-left"
                             >
                               <div className="flex items-center justify-between gap-1.5">
