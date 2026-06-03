@@ -40,7 +40,7 @@ export default function SectorMomentum({ news }: SectorMomentumProps) {
     product_launch: { label: "Product Launch", color: "#38bdf8" }, // Azure Sky Blue
     executive_update: { label: "Executive Update", color: "#c084fc" }, // Amethyst Purple
     industry_report: { label: "Industry Report", color: "#34d399" }, // Mint Teal
-    licensing_update: { label: "Licensing Update", color: "#22d3ee" }  // Electric Cyan
+    licensing_update: { label: "Licensing and Pricing", color: "#22d3ee" }  // Electric Cyan
   };
 
   // Strategic impact weighing

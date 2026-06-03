@@ -23,7 +23,7 @@ export default function ResearchHub({ chatHistory, onSendMessage, isLoading }: R
     { title: "Azure Custom ARM Silicon", query: "What are the core technical advantages of Azure's custom Cobalt 100 processor?" },
     { title: "Copilot+ PC NPU Requirements", query: "What are Microsoft's local NPU specifications and hardware requirements for Copilot+ PCs in 2026?" },
     { title: "Satya Nadella Strategy", query: "What are CEO Satya Nadella's latest executive remarks regarding sovereign cloud infrastructure deployments?" },
-    { title: "Copilot licensing Restructure", query: "What are Microsoft's latest commercial licensing updates and pricing restructuring for Microsoft 365 Copilot or Windows Server in 2026?" }
+    { title: "Licensing and Pricing Architecture", query: "What are Microsoft's latest commercial licensing updates and pricing restructuring for Microsoft 365 Copilot or Windows Server in 2026?" }
   ];
 
   const handleSend = (e?: React.FormEvent) => {

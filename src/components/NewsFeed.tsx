@@ -103,7 +103,7 @@ export default function NewsFeed({
       case "licensing_update":
         return {
           icon: <Key className="w-3.5 h-3.5 text-[#a3e635]" />,
-          label: "Sovereign Licensing",
+          label: "Licensing and Pricing",
           bg: "bg-[#7fbb00]/20 text-[#a3e635] border border-[#7fbb00]/30"
         };
       default:
@@ -195,7 +195,7 @@ export default function NewsFeed({
             { value: "product_launch", label: "Product Launches" },
             { value: "executive_update", label: "Executive Updates" },
             { value: "industry_report", label: "Industry Reports" },
-            { value: "licensing_update", label: "Licensing Updates" }
+            { value: "licensing_update", label: "Licensing and Pricing" }
           ].map(opt => (
             <button
               id={`filter-${opt.value}`}
@@ -348,7 +348,7 @@ export default function NewsFeed({
                   {item.licensing && (
                     <div className="mb-3 px-2.5 py-2 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-start gap-1.5 text-[10px] text-teal-300 font-sans leading-relaxed select-none">
                       <Key className="w-3.5 h-3.5 shrink-0 text-teal-400 mt-0.5" />
-                      <span><strong>Licensing Insight • </strong> {item.licensing}</span>
+                      <span><strong>Licensing and Pricing • </strong> {item.licensing}</span>
                     </div>
                   )}
 
