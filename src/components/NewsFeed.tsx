@@ -13,7 +13,7 @@ import {
   AlertCircle,
   Key
 } from "lucide-react";
-import StockVolatilityChart from "./StockVolatilityChart";
+import SectorMomentum from "./SectorMomentum";
 
 interface NewsFeedProps {
   news: NewsItem[];
@@ -139,8 +139,8 @@ export default function NewsFeed({
         </div>
       )}
 
-      {/* Recharts MSFT Stock Volatility Line Chart */}
-      <StockVolatilityChart />
+      {/* Recharts Sector Momentum Line Chart */}
+      <SectorMomentum news={news} />
 
       {/* Control Actions Row (Glassy styling) */}
       <div id="controls-row" className="flex flex-col lg:flex-row gap-4 items-center justify-between bg-white/5 p-4 rounded-2xl border border-white/10 backdrop-blur-md">

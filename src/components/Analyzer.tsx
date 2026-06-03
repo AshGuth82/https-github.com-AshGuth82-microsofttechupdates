@@ -4,14 +4,13 @@ import {
   Key, 
   Tag, 
   Activity, 
-  FileText, 
+  FileText,
   CheckCircle2, 
   ArrowRight, 
   Sparkles, 
   Loader2,
   Copy,
-  AlertCircle,
-  Send
+  AlertCircle
 } from "lucide-react";
 
 interface SynthesisResult {
@@ -19,14 +18,6 @@ interface SynthesisResult {
   licensingImpact: string;
   categoryTags: string[];
   severityScore: number;
-}
-
-interface AnalyzerProps {
-  googleUser?: any;
-  onExportDoc?: (title: string, textContent: string) => void;
-  onEmailBrief?: (subject: string, htmlBody: string) => void;
-  exportLoading?: boolean;
-  onConnectGoogle?: () => void;
 }
 
 const PRESET_EXAMPLES = [
@@ -44,13 +35,7 @@ const PRESET_EXAMPLES = [
   }
 ];
 
-export default function Analyzer({
-  googleUser,
-  onExportDoc,
-  onEmailBrief,
-  exportLoading,
-  onConnectGoogle
-}: AnalyzerProps) {
+export default function Analyzer() {
   const [inputText, setInputText] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -262,79 +247,6 @@ ${result.categoryTags.join(", ")}
                 </div>
 
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  {/* Google Workspace integrations */}
-                  {googleUser ? (
-                    <>
-                      <button
-                        id="analyzer-export-doc-btn"
-                        onClick={() => {
-                          if (onExportDoc) {
-                            const title = `Technical Analysis: RSS Synthesis - ${new Date().toLocaleDateString()}`;
-                            const body = `MICROSOFT ENTERPRISE RSS SYNTHESIS DISPATCH\nCompiled: ${new Date().toLocaleString()}\n\nACTIONABLE SUMMARY:\n- ${result.actionableSummary.join("\n- ")}\n\nLICENSING & ARCHITECTURE IMPACT:\n${result.licensingImpact}\n\nSEVERITY & METRICS:\nSeverity score: ${result.severityScore}/5\nCategory Tags: ${result.categoryTags.join(", ")}`;
-                            onExportDoc(title, body);
-                          }
-                        }}
-                        disabled={exportLoading}
-                        className="flex items-center gap-1.5 text-[11px] font-bold text-blue-300 hover:text-blue-200 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
-                        title="Export Structured Report to Google Docs"
-                      >
-                        <FileText className="w-3.5 h-3.5" />
-                        <span>Docs</span>
-                      </button>
-
-                      <button
-                        id="analyzer-email-brief-btn"
-                        onClick={() => {
-                          if (onEmailBrief) {
-                            const subject = `MSFT Intelligent Architectural Advisory [Severity: ${result.severityScore}/5] - ${new Date().toLocaleDateString()}`;
-                            const htmlBody = `
-                              <div style="font-family: sans-serif; max-width: 600px; line-height: 1.6; color: #1e293b;">
-                                <div style="background-color: #0c4a6e; color: #ffffff; padding: 20px; border-radius: 8px 8px 0 0;">
-                                  <h2 style="margin: 0; font-size: 18px; text-transform: uppercase; letter-spacing: 1px;">Architectural Analytics Advisory</h2>
-                                  <p style="margin: 5px 0 0; font-size: 11px; color: #bae6fd; font-family: monospace;">ENTERPRISE ARCHITECT ADVISORY • SEVERITY STATUS ${result.severityScore}/5</p>
-                                </div>
-                                <div style="padding: 20px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px; background-color: #f8fafc;">
-                                  <h3 style="color: #0369a1; margin-top: 0; font-size: 14px; text-transform: uppercase;">1. Actionable Summary</h3>
-                                  <ul style="font-size: 13px; color: #334155; padding-left: 20px; margin-bottom: 20px;">
-                                    ${result.actionableSummary.map(item => `<li style="margin-bottom: 8px;"><b>${item}</b></li>`).join("")}
-                                  </ul>
-                                  
-                                  <h3 style="color: #0369a1; margin-top: 20px; font-size: 14px; text-transform: uppercase;">2. Licensing & Architecture Impact</h3>
-                                  <p style="font-size: 13px; color: #475569; background-color: #f1f5f9; padding: 12px; border-left: 4px solid #0284c7; border-radius: 4px;">
-                                    ${result.licensingImpact}
-                                  </p>
-
-                                  <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; display: flex; gap: 20px;">
-                                    <span><b>Severity:</b> ${result.severityScore}/5</span>
-                                    <span><b>Assigned Industry Tags:</b> ${result.categoryTags.join(", ")}</span>
-                                  </div>
-                                  
-                                  <p style="margin-top: 20px; font-size: 10px; color: #94a3b8; font-style: italic;">
-                                    Grounded strategic intelligence generated from Microsoft RSS feedstock feeds via Microsoft Tech Intelligence Hub. Workspace distribution enabled securely.
-                                  </p>
-                                </div>
-                              </div>
-                            `;
-                            onEmailBrief(subject, htmlBody);
-                          }
-                        }}
-                        className="flex items-center gap-1.5 text-[11px] font-bold text-purple-300 hover:text-purple-200 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
-                        title="Send Advisory Report via Gmail"
-                      >
-                        <Send className="w-3.5 h-3.5" />
-                        <span>Gmail</span>
-                      </button>
-                    </>
-                  ) : (
-                    <button
-                      id="analyzer-connect-workspace-btn"
-                      onClick={onConnectGoogle}
-                      className="text-[10px] uppercase font-mono tracking-wider text-white/45 hover:text-white transition-colors cursor-pointer mr-1.5 bg-white/5 border border-white/5 px-2 py-1 rounded"
-                    >
-                      Connect Workspace
-                    </button>
-                  )}
-
                   <button
                     id="copy-result-btn"
                     onClick={handleCopyResult}

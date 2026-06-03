@@ -8,9 +8,7 @@ import {
   ListTodo, 
   Clock, 
   RefreshCw,
-  SearchCheck,
-  FileText,
-  Send
+  SearchCheck
 } from "lucide-react";
 
 interface ExecutiveBriefProps {
@@ -18,23 +16,13 @@ interface ExecutiveBriefProps {
   onSynthesize: (query: string) => void;
   isLoading: boolean;
   isConfigured: boolean;
-  googleUser?: any;
-  onExportDoc?: (title: string, textContent: string) => void;
-  onEmailBrief?: (subject: string, htmlBody: string) => void;
-  exportLoading?: boolean;
-  onConnectGoogle?: () => void;
 }
 
 export default function ExecutiveBrief({ 
   digest, 
   onSynthesize, 
   isLoading, 
-  isConfigured,
-  googleUser,
-  onExportDoc,
-  onEmailBrief,
-  exportLoading,
-  onConnectGoogle
+  isConfigured
 }: ExecutiveBriefProps) {
   const [customBriefQuery, setCustomBriefQuery] = useState("");
 
@@ -121,96 +109,7 @@ export default function ExecutiveBrief({
               </h4>
             </div>
 
-            {/* Google Workspace Dispatch Toolbar */}
-            {!isLoading && (
-              <div className="flex items-center gap-2">
-                {googleUser ? (
-                  <>
-                    <button
-                      id="export-doc-brief-btn"
-                      onClick={() => {
-                        if (onExportDoc) {
-                          // Assemble nice summary doc from the digest
-                          const title = `Microsoft Executive Intelligence Brief - ${new Date().toLocaleDateString()}`;
-                          const body = `MICROSOFT ENTERPRISE INTELLIGENCE DISPATCH\nCompiled: ${new Date().toLocaleString()}\n\nEXECUTIVE SUMMARY:\n${digest.latestBriefing}\n\nKEY TAKEAWAYS:\n${digest.keyTakeaways.join("\n- ")}\n\nTIMELINE & RELEASES:\n${digest.timeline.map(e => `* ${e.date}: ${e.event} - ${e.description}`).join("\n")}`;
-                          onExportDoc(title, body);
-                        }
-                      }}
-                      disabled={exportLoading}
-                      className="inline-flex items-center gap-1.5 bg-blue-600/20 hover:bg-blue-600/40 text-blue-300 border border-blue-500/25 px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors"
-                      title="Export this briefing to Google Docs"
-                    >
-                      <FileText className="w-3.5 h-3.5" />
-                      Save to Docs
-                    </button>
 
-                    <button
-                      id="email-brief-btn"
-                      onClick={() => {
-                        if (onEmailBrief) {
-                          const subject = `Microsoft Corporate Tech Intelligence Summary - ${new Date().toLocaleDateString()}`;
-                          const htmlBody = `
-                            <div style="font-family: sans-serif; max-width: 600px; line-height: 1.6; color: #1e293b;">
-                              <div style="background-color: #001233; color: #ffffff; padding: 20px; border-radius: 8px 8px 0 0;">
-                                <h2 style="margin: 0; font-size: 18px; text-transform: uppercase; letter-spacing: 1px;">Microsoft Tech Intelligence Dispatch</h2>
-                                <p style="margin: 5px 0 0; font-size: 11px; color: #94a3b8; font-family: monospace;">GROUNDED RESEARCH AGREEEMENT • EXECUTIVE STRATEGIC BRIEFING</p>
-                              </div>
-                              <div style="padding: 20px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px; background-color: #f8fafc;">
-                                <h3 style="color: #0d9488; margin-top: 0; font-size: 14px; text-transform: uppercase;">1. Executive Synthesis</h3>
-                                <p style="font-size: 13px; color: #334155;">${digest.latestBriefing.replace(/\n/g, "<br>")}</p>
-                                
-                                <h3 style="color: #0284c7; margin-top: 20px; font-size: 14px; text-transform: uppercase;">2. Key Licensing & Strategic Takeaways</h3>
-                                <ul style="font-size: 13px; color: #334155; padding-left: 20px;">
-                                  ${digest.keyTakeaways.map(t => `<li style="margin-bottom: 8px;">${t}</li>`).join("")}
-                                </ul>
-
-                                <h3 style="color: #4f46e5; margin-top: 20px; font-size: 14px; text-transform: uppercase;">3. Technology Roadmap Chronology</h3>
-                                <table style="width: 100%; border-collapse: collapse; font-size: 12px; color: #334155; margin-top: 10px;">
-                                  <thead>
-                                    <tr style="background-color: #f1f5f9;">
-                                      <th style="padding: 8px; border: 1px solid #cbd5e1; text-align: left; font-weight: bold;">Date</th>
-                                      <th style="padding: 8px; border: 1px solid #cbd5e1; text-align: left; font-weight: bold;">Milestone Event</th>
-                                      <th style="padding: 8px; border: 1px solid #cbd5e1; text-align: left; font-weight: bold;">Operational Description</th>
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    ${digest.timeline.map(e => `
-                                      <tr>
-                                        <td style="padding: 8px; border: 1px solid #cbd5e1; font-weight: bold; font-family: monospace; white-space: nowrap;">${e.date}</td>
-                                        <td style="padding: 8px; border: 1px solid #cbd5e1; font-weight: bold;">${e.event}</td>
-                                        <td style="padding: 8px; border: 1px solid #cbd5e1;">${e.description}</td>
-                                      </tr>
-                                    `).join("")}
-                                  </tbody>
-                                </table>
-                                
-                                <p style="margin-top: 25px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 15px; font-style: italic;">
-                                  This security bulletin was compiled, consolidated and dispatched automatically via Microsoft Tech Intelligence Hub backed by Google Gemini and Google Workspace integration API channels.
-                                </p>
-                              </div>
-                            </div>
-                          `;
-                          onEmailBrief(subject, htmlBody);
-                        }
-                      }}
-                      className="inline-flex items-center gap-1.5 bg-purple-600/20 hover:bg-purple-600/40 text-purple-300 border border-purple-500/25 px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors"
-                      title="Send this briefing via Gmail"
-                    >
-                      <Send className="w-3.5 h-3.5" />
-                      Email Brief
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    id="connect-workspace-brief-indicator"
-                    onClick={onConnectGoogle}
-                    className="text-[10px] uppercase font-mono tracking-wider text-white/40 hover:text-white transition-colors cursor-pointer bg-white/5 border border-white/5 px-2.5 py-1 rounded-full hover:bg-white/10"
-                  >
-                    Connect Workspace to Publish
-                  </button>
-                )}
-              </div>
-            )}
           </div>
 
           {isLoading ? (
