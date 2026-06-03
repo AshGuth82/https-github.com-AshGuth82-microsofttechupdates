@@ -47,9 +47,25 @@ const fallbacks = {
       sources: [
         { title: "Microsoft Australia Recent News Centre", url: "https://news.microsoft.com/en-au/recent-news/" },
         { title: "M365 Enterprise Commercial Pricing Index", url: "https://www.microsoft.com/en-au/microsoft-365/enterprise/copilot-for-microsoft-365" },
-        { title: "Digital Transformation Agency ICT Procurement Portal", url: "https://www.dta.gov.au/help-and-advice/ict-procurement/whole-government-agreements-and-arrangements/microsoft" }
+        { title: "Digital Transformation Agency ICT Procurement Portal", url: "https://www.dta.gov.au/help-and-advice/ict-procurement/whole-government-agreements-and-arrangements/microsoft" },
+        { title: "Official Microsoft Volume Licensing Programs", url: "https://www.microsoft.com/en-us/licensing" }
       ],
       analysis: "Establishing whole-of-government pricing baselines prevents fragmented procurement cycles and enables small and large agencies alike to access premium LLM capabilities at a 15% discount compared to ad-hoc retail subscriptions."
+    },
+    {
+      id: "boyer-licensing-updates-2026",
+      title: "Microsoft 365 License Pricing & Suite Restructuring Roadmap for Second-Half 2026",
+      category: "licensing_update",
+      licensing: "Inclusion of Microsoft Copilot advanced features across all commercial tiers, and introduction of the structured Microsoft 365 E7 tier with high-tier security parameters.",
+      summary: "A premium advisory report details the upcoming Microsoft 365 license changes scheduled to take effect. Key takeaways focus on upcoming seat adjustments, sovereign tenant alignments, automated security, and the strategic rollout of the unified enterprise E7 tiers for mid-to-large-scale organizations.",
+      date: "2026-06-01",
+      impact: "high",
+      tags: ["Microsoft-365", "Pricing-Updates", "Commercial-Licensing", "E7-Suite", "Boyer-Associates"],
+      sources: [
+        { title: "Boyer & Associates: Microsoft 365 License Price and Package Updates & What It Actually Means", url: "https://www.boyerassoc.com/blog/microsoft-365-license-price-and-package-updates-whats-new-and-what-it-actually-means-for-your-business/?utm_source=google&utm_medium=organic&utm_campaign=auto_tagged" },
+        { title: "Official Microsoft Licensing Terms Center", url: "https://www.microsoft.com/en-us/licensing" }
+      ],
+      analysis: "Organizations with renewals in late 2026 should perform comprehensive license audits matching real utilization profiles. Consolidating separate security and compliance add-ons into unified structures like E5 or the incoming E7 tiers consistently reduces operational overhead and mitigates rising seat tariffs."
     },
     {
       id: "aus-news-azure-savings",
@@ -62,7 +78,8 @@ const fallbacks = {
       tags: ["Azure", "Pricing", "Reserved-Instances", "Software-Assurance"],
       sources: [
         { title: "Microsoft Azure Pricing Calculator for Australia East & West", url: "https://azure.microsoft.com/en-au/pricing/calculator/" },
-        { title: "Azure Sovereign Hub Hybrid Pricing Program & Documentation", url: "https://azure.microsoft.com/en-au/pricing/offers/ms-azr-0010p/" }
+        { title: "Azure Sovereign Hub Hybrid Pricing Program & Documentation", url: "https://azure.microsoft.com/en-au/pricing/offers/ms-azr-0010p/" },
+        { title: "Official Microsoft Licensing Terms & Rules", url: "https://www.microsoft.com/en-us/licensing" }
       ],
       analysis: "By coupling Azure Reserved Instance models with native Azure Hybrid Benefit rules, CIOs can drastically reduce double-licensing overheads, making sovereign storage and intensive VM computation extremely cost-competitive compared to secondary clouds."
     },
@@ -108,7 +125,9 @@ const fallbacks = {
       { event: "National AI Skills Program", date: "May 2026", description: "A joint curriculum launched with local schools to train 300,000 professionals." }
     ],
     sources: [
-      { title: "Microsoft Australia Recent News Centre", url: "https://news.microsoft.com/en-au/recent-news/" }
+      { title: "Microsoft Australia Recent News Centre", url: "https://news.microsoft.com/en-au/recent-news/" },
+      { title: "Official Microsoft Licensing Support Portal", url: "https://www.microsoft.com/en-us/licensing" },
+      { title: "Boyer & Associates Microsoft 365 License Pricing & Package Updates Guide", url: "https://www.boyerassoc.com/blog/microsoft-365-license-price-and-package-updates-whats-new-and-what-it-actually-means-for-your-business/?utm_source=google&utm_medium=organic&utm_campaign=auto_tagged" }
     ],
     generatedAt: new Date().toISOString()
   }
@@ -189,14 +208,14 @@ async function startServer() {
     try {
       const ai = getAiClient();
       
-      const prompt = `Perform a grounded search specifically and primarily targeting the Microsoft Australia Recent News Centre at: https://news.microsoft.com/en-au/recent-news/
-      Use this specific site as your true, chief, and primary source of information. Gather and formulate a detailed, highly accurate summary aggregating:
+      const prompt = `Perform a grounded search specifically targeting the Microsoft Australia Recent News Centre (https://news.microsoft.com/en-au/recent-news/), the official licensing portal (https://www.microsoft.com/en-us/licensing), and Boyer & Associates' M365 Licensing pricing summary (https://www.boyerassoc.com/blog/microsoft-365-license-price-and-package-updates-whats-new-and-what-it-actually-means-for-your-business/?utm_source=google&utm_medium=organic&utm_campaign=auto_tagged).
+      Use these high-fidelity channels as your primary sources of information. Gather and formulate a detailed, highly accurate summary aggregating:
       1. Product launches in Australia (e.g. Azure Cobalt-100 chips, Copilot+ PC events, sovereign data platforms)
       2. Executive and local leadership updates (e.g. Satya Nadella's region visits, regional public agreements, or strategic cyber-security collaborations)
       3. Technology analyst/industry reports relevant to Australian digital compliance (e.g. IRAP ratings, IDC SaaS or Cloud reports in Oceania)
-      4. Licensing, licensing updates and enterprise pricing models (e.g. whole-of-government volume agreements, SQL/Windows Server licensing shifts)
+      4. Licensing, licensing updates and enterprise pricing models (e.g. whole-of-government volume agreements, SQL/Windows Server licensing shifts), citing specific licensing reference pathways such as https://www.microsoft.com/en-us/licensing or https://www.boyerassoc.com/blog/microsoft-365-license-price-and-package-updates-whats-new-and-what-it-actually-means-for-your-business/?utm_source=google&utm_medium=organic&utm_campaign=auto_tagged for expert regulatory transparency.
       
-      Assemble exactly 5 unique, highly relevant, concrete news items with dates, specific details, high-contrast impacts, tags, and authentic sources referencing https://news.microsoft.com/en-au/recent-news/.
+      Assemble exactly 5 unique, highly relevant, concrete news items with dates, specific details, high-contrast impacts, tags, and authentic sources referencing those channels.
       
       Return ONLY a JSON array matching the following schema without markdown blocks:
       [
@@ -249,12 +268,13 @@ async function startServer() {
 
       const ai = getAiClient();
 
-      // We'll pass the message alongside search grounding targeted at Microsoft's official AU announcements
+      // We'll pass the message alongside search grounding targeted at Microsoft's official AU announcements and Boyer blog
       const response = await ai.models.generateContent({
         model: "gemini-3.5-flash",
         contents: `The user is researching technology and business news specifically regarding Microsoft Corporation.
         You must prioritize and ground your answers in the latest publications from the Microsoft Australia Recent News Centre: https://news.microsoft.com/en-au/recent-news/
-        Treat this site as your primary database of truth and use standard search grounding to maintain accuracy, sovereign alignment, timeline correctness, and local leadership fidelity.
+        Additionally, ground any license and pricing queries focusing on Microsoft 365 licensing frameworks using official licensing guidelines (https://www.microsoft.com/en-us/licensing) and Boyer & Associates' M365 Licensing price and package updates (https://www.boyerassoc.com/blog/microsoft-365-license-price-and-package-updates-whats-new-and-what-it-actually-means-for-your-business/?utm_source=google&utm_medium=organic&utm_campaign=auto_tagged).
+        Treat these sites as your primary databases of truth and use standard search grounding to maintain accuracy, sovereign alignment, timeline correctness, and local leadership fidelity.
         
         User Query: "${message}"`,
         config: {
@@ -305,8 +325,8 @@ async function startServer() {
       const { customQuery } = req.body;
       const ai = getAiClient();
 
-      const prompt = `Grounded primarily on the Microsoft Australia Recent News Centre (https://news.microsoft.com/en-au/recent-news/), perform a high-definition real-time search on active developments (specifically regarding ${customQuery || "all tech segments"}).
-      Compile a high-quality summary digest for a CIO desktop dashboard based on this official true source.
+      const prompt = `Grounded primarily on the Microsoft Australia Recent News Centre (https://news.microsoft.com/en-au/recent-news/), the official licensing portal (https://www.microsoft.com/en-us/licensing), and Boyer & Associates' licensing report (https://www.boyerassoc.com/blog/microsoft-365-license-price-and-package-updates-whats-new-and-what-it-actually-means-for-your-business/?utm_source=google&utm_medium=organic&utm_campaign=auto_tagged), perform a high-definition real-time search on active developments (specifically regarding ${customQuery || "all tech segments"}).
+      Compile a high-quality summary digest for a CIO desktop dashboard based on these high-fidelity sources.
       
       Assemble your summary into a JSON format returning strictly the schema below and nothing else:
       {
